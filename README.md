@@ -5,6 +5,10 @@
 
 > This repository continues the Spring 2026 stock-price-prediction capstone. The current regime-aware direction is a working research hypothesis and may change as the literature review and experiments develop.
 
+### Project Resources: 
+Drive -- contains all presentations, technical & research information, meeting notes 
+GitHub -- primary schedule, specific tasks & instructions, task assignments
+
 ## Semester Roadmap
 
 | Phase | Dates | Objective | Primary Deliverable |
