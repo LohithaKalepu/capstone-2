@@ -1,0 +1,107 @@
+Energy
+	SHEL
+		Earliest available date: 1984-03-12
+		Latest available date:   2026-09-21
+		Total rows: 10715
+	XOM
+		Earliest available date: 1962-01-02
+		Latest available date:   2026-09-21
+		Total rows: 16288
+	CVX
+		Earliest available date: 1962-01-02
+		Latest available date:   2026-09-21
+		Total rows: 16288
+	COP
+		Earliest available date: 1981-12-31
+		Latest available date:   2026-09-21
+		Total rows: 11270
+	APA*
+		Earliest available date: 1979-05-15
+		Latest available date:   2026-09-21
+		Total rows: 11935
+Healthcare
+	LLY
+		Earliest available date: 1972-06-01
+		Latest available date:   2026-09-21
+		Total rows: 13689
+	JNJ
+		Earliest available date: 1962-01-02
+		Latest available date:   2026-09-21
+		Total rows: 16288
+	MRK
+		Earliest available date: 1962-01-02
+		Latest available date:   2026-09-21
+		Total rows: 16288
+	UNH
+		Earliest available date: 1984-10-17
+		Latest available date:   2026-09-21
+		Total rows: 10562
+	HAE*
+		Earliest available date: 1991-05-10
+		Latest available date:   2026-09-21
+		Total rows: 8904
+Tech
+	NVDA
+		Earliest available date: 1999-01-22
+		Latest available date:   2026-09-21
+		Total rows: 6958
+	AAPL
+		Earliest available date: 1980-12-12
+		Latest available date:   2026-09-21
+		Total rows: 11535
+	MSFT
+		Earliest available date: 1986-03-13
+		Latest available date:   2026-09-21
+		Total rows: 10209
+	ORCL
+		Earliest available date: 1986-03-12
+		Latest available date:   2026-09-21
+		Total rows: 10210
+	DIOD*
+		Earliest available date: 1973-02-21
+		Latest available date:   2026-09-21
+		Total rows: 13509
+Financials
+	BRK-B
+		Earliest available date: 1996-05-09
+		Latest available date:   2026-09-21
+		Total rows: 7640
+	JPM
+		Earliest available date: 1980-03-17
+		Latest available date:   2026-09-21
+		Total rows: 11723
+	BAC
+		Earliest available date: 1973-02-21
+		Latest available date:   2026-09-21
+		Total rows: 13509
+	WFC
+		Earliest available date: 1972-06-01
+		Latest available date:   2026-09-21
+		Total rows: 13689
+	WTFC*
+		Earliest available date: 1998-04-16
+		Latest available date:   2026-09-21
+		Total rows: 7152
+Industrials
+	CAT
+		Earliest available date: 1962-01-02
+		Latest available date:   2026-09-21
+		Total rows: 16288
+	GE
+		Earliest available date: 1962-01-02
+		Latest available date:   2026-09-21
+		Total rows: 16288
+	RTX
+		Earliest available date: 1962-04-02
+		Latest available date:   2026-09-21
+		Total rows: 16225
+	HON
+		Earliest available date: 1962-01-02
+		Latest available date:   2026-09-21
+		Total rows: 16288
+	MATX*
+		Earliest available date: 1973-05-03
+		Latest available date:   2026-09-21
+		Total rows: 13459
+
+*Mid-cap companies (smaller in comparison to others in category)
