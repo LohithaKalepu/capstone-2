@@ -1,6 +1,6 @@
 # Raw stock data
 
-Download the original snapshots from the [project data folder](https://drive.google.com/drive/folders/1zHGbrk-7FY4u6yrknMZO8teCzatAj2JA). The expected local filenames are listed below. Original notebooks may require local path adjustments.
+The 25 individual stock snapshots are included here. For the combined raw snapshot, download the original file from the [project data folder](https://drive.google.com/drive/folders/1zHGbrk-7FY4u6yrknMZO8teCzatAj2JA). The filenames and original sources are listed below. Original notebooks may require local path adjustments.
 
 | File | Bytes | Source |
 |---|---:|---|
