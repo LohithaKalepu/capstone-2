@@ -1,0 +1,26 @@
+{
+  "status": "PROVISIONAL_FREEZE_PENDING_MANUAL_DATA_AUDIT",
+  "source_predictions": "cross_sectional_results/cross_sectional_dev_2015_2025.csv",
+  "source_sha256": "847ae3f28170596e3df93ed766b418b6aea2c0340403267833b759c001876985",
+  "feature_source": "engineered_stock_long.csv",
+  "feature_source_sha256": "fbc40cead8ddff99f6e829d66cffb593fc8b0820ff52fbe6db97c4b76d21a606",
+  "features_status": "joined_unverified_as_of_t",
+  "all_rows": 69000,
+  "eligible_rows_before_split": 42666,
+  "eligible_rows_after_boundary_exclusion": 42442,
+  "predicted_median_ties": 24612,
+  "realized_median_ties": 2760,
+  "either_tie": 26334,
+  "coverage": 0.6183478260869565,
+  "accuracy_conditional_on_eligibility": 0.5102189096704636,
+  "judge_target": "Above/below within-date median of 5-day absolute forward returns; exact median ties excluded",
+  "split_policy": "train 2015-2022, validation 2023, test 2024-2025; labels matured before next block",
+  "holdout_2026": "UNTOUCHED",
+  "remaining_manual_checks": [
+    "Adjusted-price convention and corporate actions",
+    "All feature timestamps available at date-t prediction time",
+    "Walk-forward model training/validation purge and fit chronology",
+    "Historical universe/survivorship-bias documentation"
+  ],
+  "note": "Development-era judge splits are exploratory, not fresh independent holdout"
+}

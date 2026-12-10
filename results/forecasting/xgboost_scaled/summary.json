@@ -1,0 +1,17 @@
+{
+  "development_only_through": "2025-12-31",
+  "horizon_days": 5,
+  "n_prediction_rows": 106250,
+  "n_dates": 4250,
+  "judge_accuracy_excluding_ties": 0.5066902270525744,
+  "precommitted_pass": false,
+  "holdout_2026_evaluated": false,
+  "cost_bps_per_side": 10,
+  "target_scale": 100.0,
+  "limitations": [
+    "Feature availability and return adjustment require upstream audit",
+    "Universe of 25 selected stocks may exhibit survivorship bias",
+    "HAC lag 5 approximates dependence from overlapping targets",
+    "Non-overlapping 5-day spread ignores execution slippage, borrowing and market impact"
+  ]
+}

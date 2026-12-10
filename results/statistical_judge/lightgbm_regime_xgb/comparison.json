@@ -1,0 +1,339 @@
+{
+  "input": "lightgbm_judge_audit/lightgbm_judge_joined_all.csv",
+  "rows_raw": 43850,
+  "rows_labeled": 40381,
+  "excluded_undefined_labels": 3469,
+  "features": {
+    "score": [
+      "score_lightgbm",
+      "prediction_distance",
+      "rank_extremity"
+    ],
+    "numeric_regime": [
+      "market_return_1d",
+      "market_return_5d",
+      "market_return_20d",
+      "market_volatility_20d",
+      "market_breadth"
+    ],
+    "categorical_regime": [
+      "trend_regime",
+      "volatility_regime",
+      "correlation_regime",
+      "drawdown_regime"
+    ]
+  },
+  "split": {
+    "train": {
+      "rows": 24099,
+      "dates": 1047,
+      "first": "2019-01-02",
+      "last": "2023-02-28"
+    },
+    "validation": {
+      "rows": 7980,
+      "dates": 346,
+      "first": "2023-03-08",
+      "last": "2024-07-23"
+    },
+    "test": {
+      "rows": 8071,
+      "dates": 351,
+      "first": "2024-07-31",
+      "last": "2025-12-22"
+    }
+  },
+  "purge_days": 5,
+  "hyperparameters": {
+    "C": 0.1,
+    "xgb_depth": 2,
+    "xgb_estimators": 150,
+    "xgb_learning_rate": 0.03
+  },
+  "models": {
+    "constant_constant": {
+      "validation": {
+        "n": 7980,
+        "prevalence": 0.5085213032581454,
+        "brier": 0.24994893067371385,
+        "log_loss": 0.6930450401594394,
+        "auc": 0.5
+      },
+      "test": {
+        "n": 8071,
+        "prevalence": 0.5160450997398092,
+        "brier": 0.24989054858557444,
+        "log_loss": 0.6929282736395297,
+        "auc": 0.5
+      }
+    },
+    "logistic_score": {
+      "validation": {
+        "n": 7980,
+        "prevalence": 0.5085213032581454,
+        "brier": 0.24991600164416333,
+        "log_loss": 0.6929790268703394,
+        "auc": 0.5023185294615128
+      },
+      "test": {
+        "n": 8071,
+        "prevalence": 0.5160450997398092,
+        "brier": 0.24977499041347573,
+        "log_loss": 0.692696793866529,
+        "auc": 0.5088864117075402
+      }
+    },
+    "xgboost_score": {
+      "validation": {
+        "n": 7980,
+        "prevalence": 0.5085213032581454,
+        "brier": 0.2499959104713221,
+        "log_loss": 0.6931390503345428,
+        "auc": 0.5057266901725088
+      },
+      "test": {
+        "n": 8071,
+        "prevalence": 0.5160450997398092,
+        "brier": 0.2500988968224632,
+        "log_loss": 0.6933456211217016,
+        "auc": 0.5007132192354669
+      }
+    },
+    "logistic_regime": {
+      "validation": {
+        "n": 7980,
+        "prevalence": 0.5085213032581454,
+        "brier": 0.24997978118809228,
+        "log_loss": 0.6931069313135467,
+        "auc": 0.5016289176647937
+      },
+      "test": {
+        "n": 8071,
+        "prevalence": 0.5160450997398092,
+        "brier": 0.25086804204183333,
+        "log_loss": 0.6948863255021237,
+        "auc": 0.488193741398249
+      }
+    },
+    "xgboost_regime": {
+      "validation": {
+        "n": 7980,
+        "prevalence": 0.5085213032581454,
+        "brier": 0.25034912233294365,
+        "log_loss": 0.6938471458082605,
+        "auc": 0.49418650752261506
+      },
+      "test": {
+        "n": 8071,
+        "prevalence": 0.5160450997398092,
+        "brier": 0.25020491616863594,
+        "log_loss": 0.693559136507133,
+        "auc": 0.5011780134480828
+      }
+    },
+    "logistic_combined": {
+      "validation": {
+        "n": 7980,
+        "prevalence": 0.5085213032581454,
+        "brier": 0.24994053685278048,
+        "log_loss": 0.6930282612705495,
+        "auc": 0.5054965054139756
+      },
+      "test": {
+        "n": 8071,
+        "prevalence": 0.5160450997398092,
+        "brier": 0.25076055392121227,
+        "log_loss": 0.6946713580092028,
+        "auc": 0.4932821669374355
+      }
+    },
+    "xgboost_combined": {
+      "validation": {
+        "n": 7980,
+        "prevalence": 0.5085213032581454,
+        "brier": 0.2502486208680936,
+        "log_loss": 0.6936459768610814,
+        "auc": 0.4999027990114779
+      },
+      "test": {
+        "n": 8071,
+        "prevalence": 0.5160450997398092,
+        "brier": 0.2500954087712508,
+        "log_loss": 0.693340168588581,
+        "auc": 0.5059082619222804
+      }
+    }
+  },
+  "improvements": {
+    "logistic: combined vs score": {
+      "brier": -0.0009855635077365421,
+      "log_loss": -0.001974564142673718,
+      "auc": -0.015604244770104747
+    },
+    "logistic: score vs constant": {
+      "brier": 0.000115558172098712,
+      "log_loss": 0.00023147977300064237,
+      "auc": 0.008886411707540232
+    },
+    "logistic: combined vs constant": {
+      "brier": -0.0008700053356378301,
+      "log_loss": -0.0017430843696730758,
+      "auc": -0.0067178330625645155
+    },
+    "xgboost: combined vs score": {
+      "brier": 3.48805121241913e-06,
+      "log_loss": 5.4525331205645955e-06,
+      "auc": 0.005195042686813589
+    },
+    "xgboost: score vs constant": {
+      "brier": -0.00020834823688878346,
+      "log_loss": -0.00041734748217192585,
+      "auc": 0.0007132192354668554
+    },
+    "xgboost: combined vs constant": {
+      "brier": -0.00020486018567636433,
+      "log_loss": -0.00041189494905136126,
+      "auc": 0.0059082619222804444
+    }
+  },
+  "bootstrap": {
+    "logistic: combined vs score": {
+      "brier": {
+        "ci95": [
+          -0.0016313919370300148,
+          -0.0003823781726928489
+        ],
+        "fraction_positive": 0.0
+      },
+      "log_loss": {
+        "ci95": [
+          -0.0032672591781287065,
+          -0.0007667930563134226
+        ],
+        "fraction_positive": 0.0
+      },
+      "auc": {
+        "ci95": [
+          -0.032767969324228964,
+          0.0032783957144977417
+        ],
+        "fraction_positive": 0.054
+      }
+    },
+    "logistic: score vs constant": {
+      "brier": {
+        "ci95": [
+          -0.00014652917112633126,
+          0.00036463850443724304
+        ],
+        "fraction_positive": 0.821
+      },
+      "log_loss": {
+        "ci95": [
+          -0.0002930934951321879,
+          0.0007299467272115637
+        ],
+        "fraction_positive": 0.821
+      },
+      "auc": {
+        "ci95": [
+          -0.011455207093813844,
+          0.02809025351955863
+        ],
+        "fraction_positive": 0.805
+      }
+    },
+    "logistic: combined vs constant": {
+      "brier": {
+        "ci95": [
+          -0.0015210094763684566,
+          -0.0002617939061834719
+        ],
+        "fraction_positive": 0.002
+      },
+      "log_loss": {
+        "ci95": [
+          -0.0030469656213092363,
+          -0.0005244112493026756
+        ],
+        "fraction_positive": 0.002
+      },
+      "auc": {
+        "ci95": [
+          -0.02158686717711125,
+          0.009327980741260674
+        ],
+        "fraction_positive": 0.19
+      }
+    },
+    "xgboost: combined vs score": {
+      "brier": {
+        "ci95": [
+          -0.0004211519716614515,
+          0.00041555213687093567
+        ],
+        "fraction_positive": 0.521
+      },
+      "log_loss": {
+        "ci95": [
+          -0.0008453117861279225,
+          0.0008321458008382742
+        ],
+        "fraction_positive": 0.519
+      },
+      "auc": {
+        "ci95": [
+          -0.008794262238919949,
+          0.020189068501757484
+        ],
+        "fraction_positive": 0.764
+      }
+    },
+    "xgboost: score vs constant": {
+      "brier": {
+        "ci95": [
+          -0.0005578782364782208,
+          0.00014977724612839279
+        ],
+        "fraction_positive": 0.118
+      },
+      "log_loss": {
+        "ci95": [
+          -0.0011170864401525288,
+          0.00030016391715152166
+        ],
+        "fraction_positive": 0.119
+      },
+      "auc": {
+        "ci95": [
+          -0.013343580138462376,
+          0.015666839805855984
+        ],
+        "fraction_positive": 0.527
+      }
+    },
+    "xgboost: combined vs constant": {
+      "brier": {
+        "ci95": [
+          -0.000684388891881265,
+          0.0002282308148305198
+        ],
+        "fraction_positive": 0.191
+      },
+      "log_loss": {
+        "ci95": [
+          -0.0013724784411796088,
+          0.00045630378701570215
+        ],
+        "fraction_positive": 0.191
+      },
+      "auc": {
+        "ci95": [
+          -0.007871303115266673,
+          0.02055099972038776
+        ],
+        "fraction_positive": 0.791
+      }
+    }
+  }
+}

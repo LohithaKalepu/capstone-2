@@ -1,0 +1,23 @@
+{
+  "development_only_through": "2025-12-31",
+  "horizon_days": 5,
+  "n_prediction_rows": 106250,
+  "n_dates": 4250,
+  "judge_accuracy_excluding_ties": 0.5064526907093784,
+  "missing_judge_label_rate": 0.09859764705882353,
+  "months_with_le_5_unique_scores": 0,
+  "dates_with_le_5_unique_scores": 0,
+  "lightgbm_n_estimators": 150,
+  "target_scale": 100.0,
+  "precommitted_pass": false,
+  "holdout_2026_evaluated": false,
+  "cost_bps_per_side": 10,
+  "limitations": [
+    "Feature availability and adjusted-price vintage need upstream audit",
+    "25-stock selected universe may exhibit survivorship bias",
+    "2025 already inspected in prior model experiments; exploratory comparison only",
+    "Five-day targets overlap; HAC lag 5 is an approximation",
+    "Cost model ignores slippage, borrowing and market impact",
+    "Validation month intentionally unused for this fixed-configuration diagnostic"
+  ]
+}

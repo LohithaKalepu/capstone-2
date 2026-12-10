@@ -1,91 +1,34 @@
-# Capstone II — Regime-Aware Stock Return Forecasting
+# Context-Aware Forecast Reliability Assessment and Hierarchical LLM Routing
 
-**DS 493 — Data Science Capstone II | Fall 2026**  
-**Working project window:** September 9 – December 3, 2026
+DS493 Capstone II — New Jersey Institute of Technology, Team 7.
 
-> This repository continues the Spring 2026 stock-price-prediction capstone. The current regime-aware direction is a working research hypothesis and may change as the literature review and experiments develop.
+## Research question
+Can context-aware reliability estimates and selective LLM escalation improve cross-sectional equity forecasting reliability and downstream portfolio outcomes relative to statistical-only baselines?
 
+## Pipeline
+1. Collect, clean and engineer historical equity data.
+2. Generate five-day cross-sectional forecasts using walk-forward models; compare LightGBM, ridge, XGBoost and factor baselines.
+3. Construct correctness labels and market/forecast context features.
+4. Estimate correctness probabilities using statistical and LLM judges.
+5. Compare judges and evaluate selective escalation under routing budgets.
+6. Evaluate predictive reliability, portfolio performance and inference cost.
 
-## Semester Roadmap
+## Repository layout
+- `src/data_preprocessing/`: historical data notebooks (original paths may require adjustment).
+- `src/cross_sectional_forecasting/`: model training, baseline comparisons and audits.
+- `src/context_features/`: context construction and label alignment.
+- `src/statistical_judge/`: judge selection, training/export and evaluation.
+- `src/llm_judge/`, `src/phase1_comparison/`, `src/hierarchical_router/updated/`, `src/evaluation/`: pending final team implementations.
+- `src/hierarchical_router/original/`: original router experiments, not the confirmed updated pipeline.
+- `results/`: saved experiment outputs, including negative results.
+- `data/`: input manifests and selected intermediate data.
+- `docs/`: file provenance and path relocation records.
+- `paper/`: final report pending.
 
-| Phase | Dates | Objective | Primary Deliverable |
-|---|---|---|---|
-| 1. Baseline Reconstruction & Generalization | Sep 9–15 | Turn Capstone I into a trustworthy, reproducible control baseline | Baseline v1 |
-| 2. Literature Review & Problem Formulation | Sep 9–27 | Study forecasting non-stationarity, market regimes, regime detection, and regime-aware forecasting; formulate the research problem | Research Design Memo v1 |
-| 3. Methodology & Experimental Design | Sep 28–Oct 8 | Define hypothesis, regime framework, baselines, metrics, splits, and experiments before seeing final results | Experimental Protocol v1 |
-| 4. Regime Framework & Core Implementation | Oct 9–25 | Implement and validate regime identification, then integrate it into forecasting | End-to-End Model v1 |
-| 5. Intermediate Evaluation & Research Pivot | Oct 26–Nov 5 | Evaluate preliminary evidence, failure modes, and whether the research direction should be refined | Intermediate Results + Draft Report |
-| 6. Final Experiments & Research Extension | Nov 6–19 | Complete robustness/ablation experiments and, if justified, investigate an agentic/adaptive extension | Final Experiment Matrix |
-| 7. Paper, Final Validation & Presentation | Nov 20–Dec 3 | Freeze research, validate reported results, finish the paper/report, and prepare the final presentation | Final Deliverables |
+## Setup
+Use a Python virtual environment and install `pip install -r requirements.txt`. Dependencies are preliminary, not a verified lockfile. Run scripts from the repository root; consult each script's `--help` and supply input/output paths explicitly. Historical notebooks may require path edits. Large inputs and outputs are stored in the [reproducibility data folder](https://drive.google.com/drive/folders/1YqDj7nHgyIarGxqiDSDIYo5HaUTR-HNc); restore paths using `data/artifact_manifest.csv`. Access may require team permissions. Original raw data is in the [project Drive](https://drive.google.com/drive/folders/1NpIex78SkcmpiniAJnWDpoltwk3wPOyg).
 
-**Research freeze: November 19.** After this date, no new major architecture or research direction should be introduced unless a fundamental methodological problem is discovered.
+## Interpretation and status
+The project investigates weak forecasting signals and whether reliability estimation or selective escalation improves them. Statistical detectability does not imply profitability after costs. Earlier and later evaluation cohorts and calibration variants must not be conflated. The saved statistical prediction CSVs include raw and calibrated variants; verify the final paper's chosen probability column before evaluating. Original router results are retained for provenance. The final LLM implementation, integrated comparison, updated router, portfolio evaluation and paper are pending. End-to-end reproduction has not yet been verified.
 
-**Internal project completion: December 3.** Later presentation dates, if applicable, are treated as polishing/rehearsal time rather than additional research time.
-
-## Course Deliverable Strategy
-
-The team should maintain **cumulative, dated weekly progress slides**. Each week's addition should capture:
-
-1. Question / objective
-2. Work completed
-3. Result or finding
-4. Interpretation / blocker
-5. Next step
-
-### Initial Report
-Internal readiness target: **October 5**
-
-Should include:
-- time plan
-- division of labor
-- team manager
-- progress achieved so far
-- generalized baseline status
-- literature findings
-- current research question/hypothesis
-- proposed methodology and experiment plan
-
-### Intermediate Report
-Internal readiness target: **October 28**
-
-Should include:
-- presentation
-- draft written report
-- research problem and related work
-- data and methodology
-- experimental design
-- baseline and regime framework
-- preliminary results
-- limitations / research pivot
-- next experiments
-
-### Final Report
-Project completion target: **December 3**
-
-Should include:
-- final presentation
-- completed written report
-- publishable journal paper
-- validated results, figures, and tables
-- limitations and conclusions
-- documented use of Generative AI
-
-## Research Principles
-
-- The Capstone I model is the control condition; do not endlessly optimize it.
-- Literature review informs the methodology; the September regime-aware idea is not treated as predetermined.
-- Define evaluation criteria before interpreting final results.
-- Validate detected regimes before using them in forecasting.
-- Negative or regime-specific results are valid research outcomes.
-- Every reported number should be traceable to an experiment.
-- The agentic/adaptive component is an extension, not a dependency for core project success.
-- Generative AI may assist the project, but team members remain responsible for understanding, validating, and defending the research.
-
-## GitHub Workflow
-
-- **Issues:** actionable research/engineering deliverables
-- **Repository:** code, notebooks, configurations, experiment outputs, and technical documentation
-- **Google Drive:** literature notes, meeting notes, collaborative reports, and presentations
-- **Weekly slides:** cumulative research log for course periodic reports
-
-See the repository Issues for the detailed phase-by-phase schedule.
+The previous repository layout is preserved in the `archive/pre-submission` branch.

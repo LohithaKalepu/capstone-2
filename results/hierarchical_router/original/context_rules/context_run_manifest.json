@@ -1,0 +1,30 @@
+{
+  "input": "router/data/aligned_judges_2025.csv",
+  "n": 2500,
+  "dates": 244,
+  "first_date": "2025-01-02",
+  "last_date": "2025-12-22",
+  "stat_probability_column": "p_stat",
+  "llm_probability_column": "p_llm",
+  "rules": [
+    "bear",
+    "high_volatility",
+    "drawdown_stress",
+    "high_correlation",
+    "bear_and_high_volatility",
+    "bear_or_stress",
+    "high_vol_or_stress"
+  ],
+  "bootstrap_reps": 1000,
+  "seed": 42,
+  "evaluation": "exploratory, previously inspected 2025; no condition selected as validated",
+  "cautions": [
+    "Context rules are unvalidated hypotheses, not confirmed Phase 1 winners.",
+    "No routing decision uses p_llm or future correctness y.",
+    "LLM outputs are precomputed: this is an offline counterfactual, not live API execution.",
+    "Date bootstrap preserves same-day cross-sectional dependence but does not fully model serial overlap from 5-day targets.",
+    "Multiple policy comparisons require multiplicity-aware inference; do not select a winner from this test.",
+    "Check cohort matching and judge versions before comparing against Phase 1 scoreboard.",
+    "2026 must remain untouched until policy rules are frozen."
+  ]
+}

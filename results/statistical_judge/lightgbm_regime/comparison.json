@@ -1,0 +1,140 @@
+{
+  "rows_raw": 43850,
+  "rows_labeled": 40381,
+  "rows_excluded_undefined_labels": 3469,
+  "features": {
+    "score": [
+      "score_lightgbm",
+      "prediction_distance",
+      "rank_extremity"
+    ],
+    "numeric_regime": [
+      "market_return_1d",
+      "market_return_5d",
+      "market_return_20d",
+      "market_volatility_20d",
+      "market_breadth"
+    ],
+    "categorical_regime": [
+      "trend_regime",
+      "volatility_regime",
+      "correlation_regime",
+      "drawdown_regime"
+    ]
+  },
+  "split": {
+    "train": {
+      "rows": 24099,
+      "dates": 1047,
+      "first": "2019-01-02",
+      "last": "2023-02-28"
+    },
+    "validation": {
+      "rows": 7980,
+      "dates": 346,
+      "first": "2023-03-08",
+      "last": "2024-07-23"
+    },
+    "test": {
+      "rows": 8071,
+      "dates": 351,
+      "first": "2024-07-31",
+      "last": "2025-12-22"
+    }
+  },
+  "purge_days": 5,
+  "models": {
+    "constant": {
+      "validation": {
+        "n": 7980,
+        "positive_rate": 0.5085213032581454,
+        "brier": 0.24994893067371385,
+        "log_loss": 0.6930450401594394,
+        "auc": 0.5
+      },
+      "test": {
+        "n": 8071,
+        "positive_rate": 0.5160450997398092,
+        "brier": 0.24989054858557444,
+        "log_loss": 0.6929282736395297,
+        "auc": 0.5
+      }
+    },
+    "score": {
+      "validation": {
+        "n": 7980,
+        "positive_rate": 0.5085213032581454,
+        "brier": 0.24991600164416333,
+        "log_loss": 0.6929790268703394,
+        "auc": 0.5023185294615128
+      },
+      "test": {
+        "n": 8071,
+        "positive_rate": 0.5160450997398092,
+        "brier": 0.24977499041347573,
+        "log_loss": 0.692696793866529,
+        "auc": 0.5088864117075402
+      }
+    },
+    "regime": {
+      "validation": {
+        "n": 7980,
+        "positive_rate": 0.5085213032581454,
+        "brier": 0.24997978118809228,
+        "log_loss": 0.6931069313135467,
+        "auc": 0.5016289176647937
+      },
+      "test": {
+        "n": 8071,
+        "positive_rate": 0.5160450997398092,
+        "brier": 0.25086804204183333,
+        "log_loss": 0.6948863255021237,
+        "auc": 0.488193741398249
+      }
+    },
+    "combined": {
+      "validation": {
+        "n": 7980,
+        "positive_rate": 0.5085213032581454,
+        "brier": 0.24994053685278048,
+        "log_loss": 0.6930282612705495,
+        "auc": 0.5054965054139756
+      },
+      "test": {
+        "n": 8071,
+        "positive_rate": 0.5160450997398092,
+        "brier": 0.25076055392121227,
+        "log_loss": 0.6946713580092028,
+        "auc": 0.4932821669374355
+      }
+    }
+  },
+  "test_improvement_combined_vs_score": {
+    "brier": -0.0009855635077365421,
+    "log_loss": -0.001974564142673718,
+    "auc": -0.015604244770104747
+  },
+  "bootstrap": {
+    "brier_improvement": {
+      "ci95": [
+        -0.0016313919370300148,
+        -0.0003823781726928489
+      ],
+      "fraction_positive": 0.0
+    },
+    "logloss_improvement": {
+      "ci95": [
+        -0.0032672591781287065,
+        -0.0007667930563134226
+      ],
+      "fraction_positive": 0.0
+    },
+    "auc_improvement": {
+      "ci95": [
+        -0.032767969324228964,
+        0.0032783957144977417
+      ],
+      "fraction_positive": 0.054
+    }
+  }
+}

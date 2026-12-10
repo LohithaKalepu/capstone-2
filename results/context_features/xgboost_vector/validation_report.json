@@ -1,0 +1,66 @@
+{
+  "context_rows": 43975,
+  "oos_prediction_rows": 106250,
+  "matched_rows": 43850,
+  "unmatched_context_rows": 125,
+  "unmatched_oos_rows": 62400,
+  "matched_tickers": 25,
+  "matched_dates": 1754,
+  "first_date": "2019-01-02",
+  "last_date": "2025-12-22",
+  "n_features": 16,
+  "features": [
+    "trend_regime",
+    "volatility_regime",
+    "correlation_regime",
+    "drawdown_regime",
+    "market_return_1d",
+    "market_return_5d",
+    "market_return_20d",
+    "market_volatility_20d",
+    "market_breadth",
+    "stock_return_1d",
+    "stock_return_5d",
+    "stock_return_20d",
+    "stock_volatility_20d",
+    "score_xgb",
+    "prediction_distance",
+    "rank_extremity"
+  ],
+  "old_ensemble_features_discarded": [
+    "ensemble_predicted_return",
+    "prediction_dispersion",
+    "direction_agreement"
+  ],
+  "new_score_features": [
+    "score_xgb",
+    "prediction_distance",
+    "rank_extremity"
+  ],
+  "all_prediction_dates_have_expected_ticker_count": true,
+  "output_date_ticker_counts": {
+    "minimum": 25,
+    "maximum": 25
+  },
+  "fraction_prediction_dates_with_exact_score_ties": 0.8112941176470588,
+  "labels_or_future_returns_read": false,
+  "upstream_oos_provenance_certified": false,
+  "forecast_origin_assumption": "after market close on prediction date",
+  "market_proxy": "equal-weight return basket from fixed context stock universe (not S&P 500)",
+  "notes": [
+    "The context CSV's 13 historical features are reused as supplied; their upstream causality is not reverified here.",
+    "score_xgb is a cross-sectional score, not necessarily a return in percent or decimal units.",
+    "prediction_distance is measured in raw score units and depends on score scaling.",
+    "rank_extremity is in [0,1] and uses average ranks for exact ties.",
+    "The script does not create or modify judge_correct labels.",
+    "Cross-sectional scores must have been generated out of sample and be known on date t."
+  ],
+  "source_sha256": {
+    "condition_vector.csv": "8fafa7e5e5e30864a665072149f2ec835eb0eddf4a3b00ee68fa4e03ff07e538",
+    "cross_sectional_results/cross_sectional_oos_predictions.csv": "919b683d2af9b4ebd985862864189bfc6d1eecfe8867ba16537bef671c5dcabd"
+  },
+  "versions": {
+    "numpy": "2.5.4",
+    "pandas": "3.0.6"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "model": "ridge_incremental_brier_benefit",
+  "alpha": 10000.0,
+  "train_year": 2024,
+  "exploratory_year": 2025,
+  "num_features": [
+    "stat_prob_eval",
+    "prediction_distance",
+    "rank_extremity",
+    "market_volatility_20d",
+    "market_return_20d",
+    "stock_volatility_20d"
+  ],
+  "categorical_features": [
+    "pred_side",
+    "trend_regime",
+    "drawdown_regime"
+  ],
+  "2024_oof_thresholds": {
+    "10": 0.0004550099261681499,
+    "20": 0.0002980674483290017,
+    "30": 0.00018974339907390728,
+    "50": 1.1499948202460898e-05
+  },
+  "notes": [
+    "2025 is exploratory, not independent confirmation",
+    "top-b evaluation assumes batch ranking; live decisions use frozen 2024 thresholds",
+    "Claude-judged subset only; representativeness requires sampling audit",
+    "2024 calibration is cross-fitted, but its training may overlap routing folds"
+  ]
+}

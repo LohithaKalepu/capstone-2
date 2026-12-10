@@ -1,0 +1,68 @@
+{
+  "context_rows": 43975,
+  "oos_prediction_rows": 106250,
+  "matched_rows": 43850,
+  "unmatched_context_rows": 125,
+  "unmatched_oos_rows": 62400,
+  "matched_tickers": 25,
+  "matched_dates": 1754,
+  "first_date": "2019-01-02",
+  "last_date": "2025-12-22",
+  "n_features": 16,
+  "features": [
+    "trend_regime",
+    "volatility_regime",
+    "correlation_regime",
+    "drawdown_regime",
+    "market_return_1d",
+    "market_return_5d",
+    "market_return_20d",
+    "market_volatility_20d",
+    "market_breadth",
+    "stock_return_1d",
+    "stock_return_5d",
+    "stock_return_20d",
+    "stock_volatility_20d",
+    "score_lightgbm",
+    "prediction_distance",
+    "rank_extremity"
+  ],
+  "old_ensemble_features_discarded": [
+    "ensemble_predicted_return",
+    "prediction_dispersion",
+    "direction_agreement"
+  ],
+  "new_score_features": [
+    "score_lightgbm",
+    "prediction_distance",
+    "rank_extremity"
+  ],
+  "base_forecaster": "LightGBM",
+  "score_source_column": "score_lightgbm",
+  "all_prediction_dates_have_expected_ticker_count": true,
+  "output_date_ticker_counts": {
+    "minimum": 25,
+    "maximum": 25
+  },
+  "fraction_prediction_dates_with_exact_score_ties": 0.24635294117647058,
+  "labels_or_future_returns_read": false,
+  "upstream_oos_provenance_certified": false,
+  "forecast_origin_assumption": "after market close on prediction date",
+  "market_proxy": "equal-weight return basket from fixed context stock universe (not S&P 500)",
+  "notes": [
+    "The context CSV's 13 historical features are reused as supplied; their upstream causality is not reverified here.",
+    "score_lightgbm is the LightGBM forecast of 5-day cross-sectional excess return, exported in decimal return units by the forecaster.",
+    "prediction_distance is measured in raw score units and depends on score scaling.",
+    "rank_extremity is in [0,1] and uses average ranks for exact ties.",
+    "The script does not create or modify judge_correct labels; labels must be joined from the matching LightGBM OOS file during judge training.",
+    "LightGBM scores must have been generated out of sample and be known on date t. A historical context vector does not certify upstream point-in-time price vintages."
+  ],
+  "source_sha256": {
+    "condition_vector.csv": "8fafa7e5e5e30864a665072149f2ec835eb0eddf4a3b00ee68fa4e03ff07e538",
+    "cross_sectional_results_lightgbm/lightgbm_oos_predictions.csv": "f9e4f0ee5540bce5393877dbdc27c9cf085fc4fd330dca4d23c7faca4e2a5873"
+  },
+  "versions": {
+    "numpy": "2.5.4",
+    "pandas": "3.0.6"
+  }
+}

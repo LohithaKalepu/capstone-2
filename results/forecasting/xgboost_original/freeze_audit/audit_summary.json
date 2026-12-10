@@ -1,0 +1,120 @@
+{
+  "status": "FAIL",
+  "errors": [
+    "Actual above-median labels inconsistent",
+    "Judge correctness labels inconsistent with median/tie rule"
+  ],
+  "cautions": [],
+  "prediction_start": "2015-01-02",
+  "prediction_end": "2025-12-22",
+  "rows": 69000,
+  "dates": 2760,
+  "max_future_difference": 9.996344030316351e-17,
+  "max_excess_difference": 9.996344030316351e-17,
+  "n_judge_labels": 42666,
+  "judge_correctness": 0.5102189096704636,
+  "factor_ic": [
+    {
+      "mean": 0.024348954539553668,
+      "se": 0.007825546438641888,
+      "t": 3.1114701996170626,
+      "n": 2702,
+      "factor": "score_xgb",
+      "positive_years": 8
+    },
+    {
+      "mean": -0.0020504459308807134,
+      "se": 0.009097955968951374,
+      "t": -0.22537435198392666,
+      "n": 2760,
+      "factor": "reversal_5d",
+      "positive_years": 6
+    },
+    {
+      "mean": 0.02866220735785953,
+      "se": 0.011704031231798258,
+      "t": 2.4489175387697375,
+      "n": 2760,
+      "factor": "momentum_12_1",
+      "positive_years": 8
+    },
+    {
+      "mean": -0.011855629877369007,
+      "se": 0.01055907788318441,
+      "t": -1.1227902671548042,
+      "n": 2760,
+      "factor": "low_volatility",
+      "positive_years": 4
+    }
+  ],
+  "paired_hac_ic_differences": [
+    {
+      "mean": 0.025806564287318853,
+      "se": 0.011274690554890592,
+      "t": 2.2888933546938732,
+      "n": 2702,
+      "comparison": "score_xgb minus reversal_5d"
+    },
+    {
+      "mean": -0.00681257822819672,
+      "se": 0.013205396036423935,
+      "t": -0.5158935187862483,
+      "n": 2702,
+      "comparison": "score_xgb minus momentum_12_1"
+    },
+    {
+      "mean": 0.03309717523077954,
+      "se": 0.014836200077647667,
+      "t": 2.230839100144248,
+      "n": 2702,
+      "comparison": "score_xgb minus low_volatility"
+    }
+  ],
+  "momentum_residual_ic": {
+    "mean": 0.0152375130225689,
+    "se": 0.007737299569140028,
+    "t": 1.969358028134678,
+    "n": 2736
+  },
+  "cohorts": 552,
+  "gross_cohort_mean": 0.0019161632342480197,
+  "gross_cohort_se": 0.0014171252403966021,
+  "gross_cohort_t_naive": 1.3521481232750854,
+  "fixed_cost_sensitivity": [
+    {
+      "bps_per_traded_side": 0,
+      "roundtrip_bps": 0,
+      "net_mean_5d": 0.0019161632342480197,
+      "gross_mean_5d": 0.0019161632342480197
+    },
+    {
+      "bps_per_traded_side": 5,
+      "roundtrip_bps": 20,
+      "net_mean_5d": -8.383676575198038e-05,
+      "gross_mean_5d": 0.0019161632342480197
+    },
+    {
+      "bps_per_traded_side": 10,
+      "roundtrip_bps": 40,
+      "net_mean_5d": -0.0020838367657519804,
+      "gross_mean_5d": 0.0019161632342480197
+    },
+    {
+      "bps_per_traded_side": 20,
+      "roundtrip_bps": 80,
+      "net_mean_5d": -0.0060838367657519805,
+      "gross_mean_5d": 0.0019161632342480197
+    }
+  ],
+  "approx_turnover": {
+    "mean_rebalance_traded_notional": 1.8847826086956523,
+    "terminal_liquidation_notional": 2.0
+  },
+  "manual_checks": [
+    "Inspect upstream adjusted-price convention and corporate actions",
+    "Inspect timestamp provenance of every input feature, especially market-relative features",
+    "Verify universe membership at historical dates and survivorship exposure",
+    "Verify each fold's train/validation label maturity and source-code hash",
+    "No 2026 holdout evaluation"
+  ]
+}

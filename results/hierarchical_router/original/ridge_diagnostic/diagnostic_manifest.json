@@ -1,0 +1,44 @@
+{
+  "selected_alpha": 10000.0,
+  "alpha_selection": "2024 blocked CV MSE only",
+  "ridge_fit_intercept": true,
+  "ridge_intercept_unpenalized": true,
+  "numeric_standardized_in_each_fold": true,
+  "numeric_feature_names": [
+    "stat_prob_eval",
+    "prediction_distance",
+    "rank_extremity",
+    "market_volatility_20d",
+    "market_return_20d",
+    "stock_volatility_20d"
+  ],
+  "categorical_feature_names": [
+    "pred_side",
+    "trend_regime",
+    "drawdown_regime"
+  ],
+  "numeric_scaler_mean_2024_full": {
+    "stat_prob_eval": 0.5234161918871545,
+    "prediction_distance": 0.0019448538729908624,
+    "rank_extremity": 0.5485416666666966,
+    "market_volatility_20d": 0.12059198153371926,
+    "market_return_20d": 0.019952593960416123,
+    "stock_volatility_20d": 0.25192913380163606
+  },
+  "numeric_scaler_sd_2024_full": {
+    "stat_prob_eval": 0.02697250151037184,
+    "prediction_distance": 0.0029687693332384416,
+    "rank_extremity": 0.2898448309728188,
+    "market_volatility_20d": 0.03429970977879076,
+    "market_return_20d": 0.025956568601425367,
+    "stock_volatility_20d": 0.11347190811635752
+  },
+  "embargo_calendar_days_each_side": 8,
+  "warning": "2025 diagnostic refit uses 2025 outcomes ONLY to inspect sign stability; never deploy or score 2025 with it",
+  "limitations": [
+    "2024 calibration cross-fitting may still depend on other router folds",
+    "2025 has been inspected; findings exploratory",
+    "2024 and 2025 Claude sampling differ; inclusion mechanism unconfirmed",
+    "weekly bootstrap handles within-week dependence, but not correlation spanning multiple weeks"
+  ]
+}

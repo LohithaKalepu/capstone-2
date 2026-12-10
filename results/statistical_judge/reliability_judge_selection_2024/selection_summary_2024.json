@@ -1,0 +1,33 @@
+{
+  "cohort": "common XGBoost/LightGBM valid-label rows",
+  "splits": {
+    "train": {
+      "n": 17862,
+      "dates": 1199,
+      "first": "2019-01-02",
+      "last": "2023-12-21"
+    },
+    "calibration": {
+      "n": 2512,
+      "dates": 119,
+      "first": "2024-01-02",
+      "last": "2024-06-21"
+    },
+    "selection": {
+      "n": 2124,
+      "dates": 123,
+      "first": "2024-07-01",
+      "last": "2024-12-23"
+    }
+  },
+  "primary_metric": "brier (lower is better)",
+  "best_by_brier": {
+    "judge": "logistic",
+    "feature_set": "score",
+    "variant": "calibrated",
+    "brier": 0.24968604816066253,
+    "log_loss": 0.6926219709932977,
+    "auc": 0.5150099394756926
+  },
+  "caution": "2024 was previously analyzed. This procedure separates calibration and selection, but does not create a fresh confirmatory holdout."
+}

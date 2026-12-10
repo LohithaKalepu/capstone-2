@@ -1,0 +1,39 @@
+{
+  "purpose": "exploratory diagnostics; not model selection",
+  "ridge_alpha": 10000,
+  "training": "2024 judged; blocked 5 folds, 8 calendar-day embargo",
+  "test": "2025 judged; frozen 2024 fit",
+  "features": {
+    "numeric": [
+      "stat_prob_eval",
+      "prediction_distance",
+      "rank_extremity",
+      "market_volatility_20d",
+      "market_return_20d",
+      "stock_volatility_20d"
+    ],
+    "categorical": [
+      "pred_side",
+      "trend_regime",
+      "drawdown_regime"
+    ],
+    "univariate_screens": [
+      "stat_prob_eval",
+      "prediction_distance",
+      "rank_extremity",
+      "market_volatility_20d",
+      "market_return_20d",
+      "stock_volatility_20d",
+      "pred_side",
+      "regime_change_5d"
+    ]
+  },
+  "bootstrap": "ISO week resampling for Spearman intervals",
+  "placebo": "within-week score shuffling tests within-week association only; not 95% CI coverage",
+  "caveats": [
+    "2025 previously inspected",
+    "2024 OOF calibration may share other 2024 observations",
+    "judged-row sampling mechanism unknown",
+    "year and calibration protocol confounded"
+  ]
+}

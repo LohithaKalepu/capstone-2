@@ -1,0 +1,12 @@
+{
+  "mode": "baseline_only",
+  "input": "router/data/aligned_judges_2025.csv",
+  "n": 2500,
+  "budgets": [
+    0.1,
+    0.2,
+    0.3
+  ],
+  "seed": 42,
+  "warning": "2025 results are exploratory; no learned policy was trained. Random and uncertainty are offline comparisons; budgets are global, not online causal thresholds."
+}

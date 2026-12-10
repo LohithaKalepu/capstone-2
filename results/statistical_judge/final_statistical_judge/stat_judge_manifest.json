@@ -1,0 +1,66 @@
+{
+  "primary_forecaster": "LightGBM",
+  "judge": "LogisticRegression(C=0.5,max_iter=2000,random_state=42)",
+  "preprocessing": "SimpleImputer(median) + StandardScaler (train only)",
+  "calibration": "IsotonicRegression(out_of_bounds=clip), fit on early 2024 only",
+  "model_selection": "score-only calibrated logistic selected by lowest Brier on late 2024",
+  "split_definitions": {
+    "train": {
+      "rows": 17862,
+      "dates": 1199,
+      "first": "2019-01-02",
+      "last": "2023-12-21"
+    },
+    "calibration": {
+      "rows": 2512,
+      "dates": 119,
+      "first": "2024-01-02",
+      "last": "2024-06-21"
+    },
+    "selection": {
+      "rows": 2124,
+      "dates": 123,
+      "first": "2024-07-01",
+      "last": "2024-12-23"
+    },
+    "test_all": {
+      "rows": 5607,
+      "dates": 244,
+      "first": "2025-01-02",
+      "last": "2025-12-22"
+    },
+    "test_common": {
+      "rows": 3054,
+      "dates": 238,
+      "first": "2025-01-02",
+      "last": "2025-12-18"
+    }
+  },
+  "selection_reproduction": {
+    "n": 2124,
+    "correctness_prevalence": 0.5150659133709982,
+    "brier": 0.24968604816066253,
+    "log_loss": 0.6926219709932977,
+    "auc": 0.5150099394756926
+  },
+  "selection_expected_brier": 0.24968604816066253,
+  "2025_metrics_all_lightgbm_eligible": {
+    "n": 5607,
+    "correctness_prevalence": 0.5115034777956127,
+    "brier": 0.25195243061217176,
+    "log_loss": 0.7154544536121075,
+    "auc": 0.5136092105202859
+  },
+  "2025_metrics_common_eligible": {
+    "n": 3054,
+    "correctness_prevalence": 0.518664047151277,
+    "brier": 0.2521668190083271,
+    "log_loss": 0.7244607569381756,
+    "auc": 0.5246716742252457
+  },
+  "benchmark_note": "2025 was already inspected in model development; retrospective evaluation only",
+  "scope_note": "Judge fitted/calibrated on common eligible XGB/LGBM rows to match selected model; prediction exported for all eligible LGBM 2025 rows as well as matched common subset",
+  "safety_note": "stat_judge_llm_handoff_2025.csv excludes judge_correct; provide LLM only point-in-time features and do not expose reliability ground-truth labels",
+  "source_lightgbm": "lightgbm_judge_audit/lightgbm_judge_joined_all.csv",
+  "source_xgb": "cross_sectional_results/cross_sectional_oos_predictions.csv"
+}

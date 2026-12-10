@@ -1,0 +1,40 @@
+{
+  "eligible_rows": 40381,
+  "undefined_labels_excluded": 3469,
+  "features": {
+    "absolute_score": {
+      "input_column": "score_lightgbm",
+      "definition": "absolute value",
+      "edges_from_train": [
+        0.00059355801610106,
+        0.00119035964800068,
+        0.0018955810830310201,
+        0.003232649315522022
+      ],
+      "effective_bins": 5
+    },
+    "prediction_distance": {
+      "input_column": "prediction_distance",
+      "definition": "as supplied",
+      "edges_from_train": [
+        0.00040255793662962,
+        0.0008809119349432405,
+        0.00158409134617168,
+        0.0031371293050814603
+      ],
+      "effective_bins": 5
+    },
+    "rank_extremity": {
+      "input_column": "rank_extremity",
+      "definition": "as supplied",
+      "edges_from_train": [
+        0.25,
+        0.4166666666666667,
+        0.6666666666666667,
+        0.8333333333333333
+      ],
+      "effective_bins": 5
+    }
+  },
+  "interpretation": "Exploratory only; no multiplicity correction; must verify point-in-time features."
+}

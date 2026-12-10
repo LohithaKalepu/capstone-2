@@ -1,0 +1,24 @@
+{
+  "version": "phase2-router-freeze-v1",
+  "train_year": 2024,
+  "exploratory_year": 2025,
+  "selected_alpha": 10000.0,
+  "primary_budget": 0.3,
+  "primary_endpoint": "gain_vs_expected_random_at_30pct",
+  "2024_oof_gain_30pct": -5.4827571296646894e-05,
+  "2024_oof_ci_low": -0.000574005616517,
+  "2024_oof_ci_high": 0.0004468674152375,
+  "gate_pass": false,
+  "deployment_policy": "stat_only_fallback",
+  "research_policy": "ridge_30_evaluated_regardless_of_gate",
+  "threshold_30pct": 0.00018974339907390728,
+  "input_sha256": "7d775d16bf64842d009ba75360f6e7db5cf72f1354c84619de7653f004b41c6a",
+  "model_file": "router_results/phase2/ridge_router.joblib",
+  "warnings": [
+    "Sampling mechanism not established by observed covariate balance; confirm with teammate",
+    "2025 results exploratory and must not change frozen policy",
+    "2024 cross-fitted calibration may overlap router CV folds",
+    "2025 top-budget ranking is batch retrospective, not sequential real-time routing",
+    "No 2026 validation yet"
+  ]
+}
