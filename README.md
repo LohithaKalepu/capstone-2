@@ -30,6 +30,7 @@ Financial forecasting models often exhibit weak and inconsistent predictive sign
 - `paper/`: final report pending.
 
 ## Setup
-Use a Python virtual environment and install `pip install -r requirements.txt`. Dependencies are preliminary, not a verified lockfile. Run scripts from the repository root; consult each script's `--help` and supply input/output paths explicitly. Historical notebooks may require path edits. 
+Use a Python virtual environment and install `pip install -r requirements.txt`. Dependencies are preliminary, not a verified lockfile. Run scripts from the repository root; consult each script's `--help` and supply input/output paths explicitly. Historical notebooks may require path edits.
 
-
+## Data availability
+The primary forecasting input is `data/processed/engineered_stock_long.csv` (88.4 MB). Download it and other large artifacts from the [reproducibility archive](https://drive.google.com/drive/folders/1YqDj7nHgyIarGxqiDSDIYo5HaUTR-HNc). Original raw and cleaned stock data are available in the [project data folder](https://drive.google.com/drive/folders/1zHGbrk-7FY4u6yrknMZO8teCzatAj2JA). See [data/README.md](data/README.md) for the exact filenames, restoration paths and checksums. Data access requires appropriate Drive permissions; market-data redistribution rights have not been verified.
