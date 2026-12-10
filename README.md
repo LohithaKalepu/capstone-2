@@ -5,6 +5,10 @@ DS493 Capstone II — New Jersey Institute of Technology, Team 7.
 ## Research question
 Can context-aware reliability estimates and selective LLM escalation improve cross-sectional equity forecasting reliability and downstream portfolio outcomes relative to statistical-only baselines?
 
+## Project Problem and Results Summary (REPLACE WITH ABSTRACT LATER)
+
+Financial forecasting models often exhibit weak and inconsistent predictive signals due to changing market conditions, noise, and uncertainty. This project investigates whether context-aware reliability assessment can identify when cross-sectional forecasts are trustworthy, and whether selectively escalating predictions from a computationally inexpensive statistical judge to an LLM judge can improve forecast reliability while minimizing inference costs. Our experiments demonstrate that LightGBM produces statistically detectable cross-sectional forecasting signals, although these signals do not consistently translate into profitability after transaction costs. Both statistical and LLM-based reliability judges exhibit limited predictive power. The original hierarchical router also fails to demonstrate statistically significant improvements over matched-budget random escalation. These findings highlight the difficulty of estimating forecast reliability in financial markets and demonstrate that introducing more complex models and additional computational resources does not necessarily improve predictive reliability or economic performance.
+
 ## Pipeline
 1. Collect, clean and engineer historical equity data.
 2. Generate five-day cross-sectional forecasts using walk-forward models; compare LightGBM, ridge, XGBoost and factor baselines.
@@ -26,9 +30,6 @@ Can context-aware reliability estimates and selective LLM escalation improve cro
 - `paper/`: final report pending.
 
 ## Setup
-Use a Python virtual environment and install `pip install -r requirements.txt`. Dependencies are preliminary, not a verified lockfile. Run scripts from the repository root; consult each script's `--help` and supply input/output paths explicitly. Historical notebooks may require path edits. Large inputs and outputs are stored in the [reproducibility data folder](https://drive.google.com/drive/folders/1YqDj7nHgyIarGxqiDSDIYo5HaUTR-HNc); restore paths using `data/artifact_manifest.csv`. Access may require team permissions. Original raw data is in the [project Drive](https://drive.google.com/drive/folders/1NpIex78SkcmpiniAJnWDpoltwk3wPOyg).
+Use a Python virtual environment and install `pip install -r requirements.txt`. Dependencies are preliminary, not a verified lockfile. Run scripts from the repository root; consult each script's `--help` and supply input/output paths explicitly. Historical notebooks may require path edits. 
 
-## Interpretation and status
-The project investigates weak forecasting signals and whether reliability estimation or selective escalation improves them. Statistical detectability does not imply profitability after costs. Earlier and later evaluation cohorts and calibration variants must not be conflated. The saved statistical prediction CSVs include raw and calibrated variants; verify the final paper's chosen probability column before evaluating. Original router results are retained for provenance. The final LLM implementation, integrated comparison, updated router, portfolio evaluation and paper are pending. End-to-end reproduction has not yet been verified.
 
-The previous repository layout is preserved in the `archive/pre-submission` branch.
