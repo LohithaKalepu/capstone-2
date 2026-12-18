@@ -1,0 +1,6 @@
+strategy,trades,coverage,mean_net_return_pct
+Statistical Raw,2369,0.4738,-0.06718568494288213
+Statistical Calibrated,2369,0.4738,0.004530016156308256
+Claude Raw,2369,0.4738,-0.10042110787058005
+Claude Calibrated,2369,0.4738,-0.08366912097202743
+Random Abstention,2369,0.4738,-0.07818518370306722
