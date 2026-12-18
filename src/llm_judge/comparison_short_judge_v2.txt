@@ -1,0 +1,25 @@
+Prompt: short_judge_v2
+Included models: ['claude_sonnet', 'gemini_flash_lite', 'gpt_luna']
+Excluded models: ['qwen35', 'llama']
+Shared calibration rows: 100
+Shared validation rows: 100
+
+LATE-2024 VALIDATION RESULTS
+                             brier     ece  roc_auc  log_loss  acc@0.5
+claude_sonnet RAW           0.2516  0.0330   0.4812    0.6963     0.48
+claude_sonnet ISOTONIC      0.2648  0.0727   0.4800    0.7248     0.48
+gemini_flash_lite RAW       0.2652  0.1229   0.4730    0.7242     0.47
+gemini_flash_lite ISOTONIC  0.2769  0.1295   0.4507    0.7501     0.47
+gpt_luna RAW                0.2624  0.1306   0.4782    0.7187     0.47
+gpt_luna ISOTONIC           0.2738  0.1058   0.4746    0.7458     0.51
+BASE RATE                   0.2560  0.0800   0.5000    0.7052     0.48
+
+COST / SPEED (validation observations)
+                   avg_input_tokens  avg_output_tokens  avg_latency_s
+claude_sonnet                360.31             121.79           1.65
+gemini_flash_lite            301.04              62.83           0.96
+gpt_luna                     263.04             145.16           2.42
+
+Calibration base rate: 0.5600
+Lower Brier/ECE/log loss is better; higher ROC-AUC is better.
+Isotonic calibration fitted on matched H1 rows, applied to matched H2 rows.
