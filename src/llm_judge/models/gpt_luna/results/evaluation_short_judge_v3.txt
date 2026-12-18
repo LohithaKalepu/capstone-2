@@ -1,0 +1,21 @@
+Model folder: gpt_luna | Prompt: short_judge_v3
+
+================================================
+SANITY CHECKS
+================================================
+        rows  hit_rate
+period                
+Y9_H1    100      0.56
+Y9_H2    100      0.48
+Probability min=0.490, max=0.530, mean=0.510, distinct=5
+
+================================================
+LATE-2024 VALIDATION (n=100)
+================================================
+Early-2024 calibration rows: 100; hit rate: 0.5600
+                    brier     ece  roc_auc  log_loss  acc@0.5
+LLM raw            0.2512  0.0304   0.4565    0.6955     0.48
+LLM isotonic (H1)  0.2679  0.1403   0.4619    0.7304     0.45
+Base rate (H1)     0.2560  0.0800   0.5000    0.7052     0.48
+Brier/ECE/log loss: lower is better; ROC-AUC: higher is better (0.5 = chance).
+These are validation results, not a fresh 2025 test.

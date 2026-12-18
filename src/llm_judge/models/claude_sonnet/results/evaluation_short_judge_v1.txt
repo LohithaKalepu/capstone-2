@@ -1,0 +1,21 @@
+Model folder: claude_sonnet | Prompt: short_judge_v1
+
+================================================
+SANITY CHECKS
+================================================
+        rows  hit_rate
+period                
+Y9_H1    500     0.534
+Y9_H2    500     0.504
+Probability min=0.500, max=0.560, mean=0.522, distinct=7
+
+================================================
+LATE-2024 VALIDATION (n=500)
+================================================
+Early-2024 calibration rows: 500; hit rate: 0.5340
+                    brier     ece  roc_auc  log_loss  acc@0.5
+LLM raw            0.2502  0.0165   0.5112    0.6936    0.504
+LLM isotonic (H1)  0.2521  0.0541   0.4845    0.7205    0.488
+Base rate (H1)     0.2509  0.0300   0.5000    0.6949    0.504
+Brier/ECE/log loss: lower is better; ROC-AUC: higher is better (0.5 = chance).
+These are validation results, not a fresh 2025 test.

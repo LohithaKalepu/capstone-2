@@ -1,0 +1,21 @@
+FROZEN Y10 EVALUATION (no API calls)
+Model: claude_sonnet | Y10 file: results_short_judge_v4_chosen.csv | Y9 H1 file: results_short_judge_v4_chosen.csv
+Y9 H1 rows: 1000, base rate: 0.5350
+Y10 rows: 5000, distinct dates: 244, observed hit rate: 0.5094 (diagnostic only)
+Y10 date range: 2025-01-02 to 2025-12-22
+Y10 probability range: 0.4600 to 0.5700, distinct: 14
+Metrics (lower Brier/ECE/log loss is better, higher AUC is better):
+                        brier      ece  roc_auc  log_loss  acc@0.5
+LLM RAW               0.24975  0.01223  0.51442   0.69265   0.5110
+LLM ISOTONIC (Y9 H1)  0.24993  0.02193  0.51639   0.69297   0.5134
+BASE RATE (Y9 H1)     0.25057  0.02560  0.50000   0.69429   0.5094
+Brier improvement over base rate, raw LLM (positive is better): 0.000813
+Brier improvement over base rate, isotonic LLM: 0.000642
+95% bootstrap intervals (1000 resamples, blocks of 5 consecutive dates):
+  Raw LLM Brier improvement over base rate: [0.000181, 0.001443]
+  Isotonic LLM Brier improvement over base rate: [-0.000154, 0.001542]
+  Raw LLM ROC-AUC: [0.4959, 0.5367]
+  Isotonic LLM ROC-AUC: [0.5010, 0.5340]
+An interval that includes 0 (Brier) or 0.50 (AUC) means no clear advantage.
+Intervals reflect resampling of date blocks in this cohort; not selection bias or market regime shift.
+Calibration was fit only on Y9 H1. No Y10 labels were used to fit models or choose the baseline.

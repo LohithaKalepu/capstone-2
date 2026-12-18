@@ -1,0 +1,13 @@
+Run timestamp: 2026-11-15T14:33:50
+Model folder: claude_sonnet
+Model ID: claude-sonnet-5-5
+Prompt: short_judge_v4
+Selected rows: 1000
+Already saved before run: 1000
+Newly completed: 0
+Failed rows (skipped): 0
+Remaining selected rows: 0
+Input tokens (new calls): 0
+Output tokens (new calls): 0
+Elapsed minutes: 0.00
+CSV: C:\Users\coole\AppData\Local\Programs\Python\Python311\LLMJudgeTotal\NEW RUN\bigjudge\models\claude_sonnet\results\results_short_judge_v4.csv

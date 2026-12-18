@@ -1,0 +1,21 @@
+Model folder: gemini_flash_lite | Prompt: short_judge_v3
+
+================================================
+SANITY CHECKS
+================================================
+        rows  hit_rate
+period                
+Y9_H1    500     0.534
+Y9_H2    500     0.504
+Probability min=0.420, max=0.540, mean=0.502, distinct=14
+
+================================================
+LATE-2024 VALIDATION (n=500)
+================================================
+Early-2024 calibration rows: 500; hit rate: 0.5340
+                    brier     ece  roc_auc  log_loss  acc@0.5
+LLM raw            0.2508  0.0164   0.4997    0.6947    0.498
+LLM isotonic (H1)  0.2525  0.0333   0.4933    0.7214    0.502
+Base rate (H1)     0.2509  0.0300   0.5000    0.6949    0.504
+Brier/ECE/log loss: lower is better; ROC-AUC: higher is better (0.5 = chance).
+These are validation results, not a fresh 2025 test.

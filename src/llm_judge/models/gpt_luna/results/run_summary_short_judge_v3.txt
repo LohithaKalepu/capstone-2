@@ -1,0 +1,14 @@
+Run timestamp: 2026-11-15T12:25:20
+Model folder: gpt_luna
+Model ID: gpt-6-luna
+Prompt: short_judge_v3
+Selected rows: 200
+Already saved before run: 0
+Newly completed: 200
+Failed rows (skipped): 0
+Remaining selected rows: 0
+Input tokens (new calls): 65,004
+Output tokens (new calls): 26,937
+Average API latency (new calls): 2.33 seconds
+Elapsed minutes: 10.08
+CSV: C:\Users\coole\AppData\Local\Programs\Python\Python311\LLMJudgeTotal\NEW RUN\bigjudge\models\gpt_luna\results\results_short_judge_v3.csv

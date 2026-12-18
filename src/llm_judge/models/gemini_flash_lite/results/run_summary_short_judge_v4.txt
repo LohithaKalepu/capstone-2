@@ -1,0 +1,14 @@
+Run timestamp: 2026-11-15T13:06:49
+Model folder: gemini_flash_lite
+Model ID: gemini-3.5-flash-lite
+Prompt: short_judge_v4
+Selected rows: 200
+Already saved before run: 59
+Newly completed: 141
+Failed rows (skipped): 0
+Remaining selected rows: 0
+Input tokens (new calls): 48,649
+Output tokens (new calls): 9,018
+Average API latency (new calls): 0.80 seconds
+Elapsed minutes: 14.70
+CSV: C:\Users\coole\AppData\Local\Programs\Python\Python311\LLMJudgeTotal\NEW RUN\bigjudge\models\gemini_flash_lite\results\results_short_judge_v4.csv
